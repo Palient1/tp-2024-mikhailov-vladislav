@@ -23,7 +23,6 @@ done
 mkdir $backupFolder
 find $inputFolder -name /*.$extension -exec cp {} $backupFolder \;
 
-cp -r $inputFolder/*.$extension $backupFolder
 tar -zcvf $backupArchiveName $backupFolder
 echo 'done'
 
