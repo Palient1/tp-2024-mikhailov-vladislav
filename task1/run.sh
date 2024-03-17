@@ -21,7 +21,7 @@ done
 
 # Copies and archives
 mkdir $backupFolder
-cp -r $inputFolder*.$extension $backupFolder
+cp -r $inputFolder/*.$extension $backupFolder
 tar -zcvf $backupArchiveName $backupFolder
 echo 'done'
 
