@@ -13,7 +13,7 @@ while [ -n "$1" ]; do
 		backupFolder="$2"
 		;;
 	--backup_archive_name)
-		backupArchiveName="$2"		
+		backupArchiveName="$2"	
 		;;
 	esac
 	shift 2
@@ -21,8 +21,8 @@ done
 
 # Copies and archives
 mkdir $backupFolder
-find $inputFolder -name /*.$extension -exec cp {} $backupFolder \;
+find $inputFolder -name *.$extension -exec cp {} $backupFolder \;
 
-tar -zcvf $backupArchiveName $backupFolder
+tar -zcf $backupArchiveName $backupFolder
 echo 'done'
 
