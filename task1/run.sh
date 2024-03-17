@@ -21,7 +21,7 @@ done
 
 # Copies and archives
 mkdir $backupFolder
-find $inputFolder -name *.$extension -exec cp {} $backupFolder \;
+find $inputFolder -name *.$extension -exec cp --backup=numbered --suffix='' {} $backupFolder \;
 
 tar -zcf $backupArchiveName $backupFolder
 echo 'done'
