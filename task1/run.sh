@@ -21,18 +21,19 @@ done
 
 # Goes through directory and checks files' extensions. If there is a directory, then it calls itself in this directory. 
 function copyDirectory () {
-	if [ -f $1 ] && [ "$1" == "*.$extension" ]; then
-		cp --backup=numbered --suffix='' $1 $backupFolder
-	elif [ -d $1 ]; then
-		for element in $1; do
-			copyDirectory $1
-		done
-	fi
+	for element in "$1"/*; do
+		if [[ -f "$element" && "$element" == *".$extension" ]]; then
+			echo 123
+			cp --backup=numbered --suffix='' $element $backupFolder
+		elif [ -d $element ]; then
+			copyDirectory $element
+		fi
+	done
 }
 
 # Copies and archives
 mkdir $backupFolder
-copyDirectory "$file"
+copyDirectory $inputFolder
 tar -zcf $backupArchiveName $backupFolder
 echo 'done'
 
