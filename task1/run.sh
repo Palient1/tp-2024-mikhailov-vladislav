@@ -23,7 +23,6 @@ done
 function copyDirectory () {
 	for element in "$1"/*; do
 		if [[ -f "$element" && "$element" == *".$extension" ]]; then
-			echo 123
 			cp --backup=numbered --suffix='' $element $backupFolder
 		elif [ -d $element ]; then
 			copyDirectory $element
