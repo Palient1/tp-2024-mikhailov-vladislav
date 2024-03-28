@@ -20,6 +20,9 @@ if(NIGHT)
 endif()
 message(STATUS "Compilers set")
 
+# Includes GTest
+find_package(GTest)
+message(STATUS "GTest included")
 
 # Sets output directory
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
