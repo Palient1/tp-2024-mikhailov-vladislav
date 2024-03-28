@@ -70,3 +70,12 @@ target_include_directories(
         ${CMAKE_SOURCE_DIR}/drachenland/fury
         ${CMAKE_SOURCE_DIR}/utils
 )
+
+target_link_libraries(
+        test PUBLIC
+        gtest
+        gtest_main)
+)
+
+
+enable_testing()
