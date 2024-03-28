@@ -74,7 +74,7 @@ target_include_directories(
 target_link_libraries(
         test PUBLIC
         gtest
-        gtest_main)
+        gtest_main
 )
 
 
