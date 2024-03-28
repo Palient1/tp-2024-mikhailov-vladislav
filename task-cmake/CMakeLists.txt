@@ -10,13 +10,21 @@ message(STATUS "C++ standard ${CMAKE_CXX_STANDARD}")
 SET(CMAKE_C_COMPILER gcc)
 SET(CMAKE_CXX_COMPILER g++)
 add_compile_options(-pthread)
+if(${DAY} STREQUAL "ON")
+  set(COMPILE_FLAGS -Dday)
+endif()
+if(${NIGHT} STREQUAL "ON")
+  set(COMPILE_FLAGS -Dnight)
+endif()
 
-set (CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
 
 file(DOWNLOAD https://raw.githubusercontent.com/libevent/libevent/master/cmake/CodeCoverage.cmake
-        ${CMAKE_SOURCE_DIR}/cmake)
-
-
+        ${CMAKE_SOURCE_DIR}/cmake/CodeCoverage)
+set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+SET(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
+SET(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
+SETUP_TARGET_FOR_COVERAGE(coverage test ${CMAKE_SOURCE_DIR}/coverage)
 
 set(
         SOURCES ${CMAKE_SOURCE_DIR}/train/trench.cpp train/train.cpp
@@ -44,9 +52,8 @@ add_custom_target(
 
 add_executable(test ${CMAKE_SOURCE_DIR}/arena/battle.cpp)
 target_include_directories(
-        test
+        test PUBLIC
         ${CMAKE_SOURCE_DIR}/drachenland/fiery
         ${CMAKE_SOURCE_DIR}/drachenland/icy
         ${CMAKE_SOURCE_DIR}/drachenland/fury
 )
-
