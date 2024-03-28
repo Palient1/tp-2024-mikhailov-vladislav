@@ -64,7 +64,7 @@ add_executable(
 )
 
 target_include_directories(
-        test PUBLIC
+        tests PUBLIC
         ${CMAKE_SOURCE_DIR}/drachenland/fiery
         ${CMAKE_SOURCE_DIR}/drachenland/icy
         ${CMAKE_SOURCE_DIR}/drachenland/fury
