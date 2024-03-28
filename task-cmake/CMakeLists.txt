@@ -16,7 +16,7 @@ set(
         ${CMAKE_SOURCE_DIR}/drachenland/fury/toothless.c
         ${CMAKE_SOURCE_DIR}/drachenland/fiery/orange_dragon.cpp
         ${CMAKE_SOURCE_DIR}/drachenland/fiery/red_dragon.cpp
-        ${CMAKE_SOURCE_DIR}/arena/battle.cpp
+        #${CMAKE_SOURCE_DIR}/arena/battle.cpp
 )
 add_executable(train ${SOURCES})
 
