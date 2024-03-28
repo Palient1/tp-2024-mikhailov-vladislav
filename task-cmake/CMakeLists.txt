@@ -75,7 +75,11 @@ target_link_libraries(
 set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 SETUP_TARGET_FOR_COVERAGE(coverage tests ${CMAKE_SOURCE_DIR}/coverage)
-execute_process(mv ${CMAKE_BINARY_DIR}/coverage ${CMAKE_SOURCE_DIR})
+add_custom_command(
+        coverage
+        POST_BUILD
+        COMMAND mv ${CMAKE_BINARY_DIR}/coverage ${CMAKE_SOURCE_DIR}
+)
 message(STATUS "Tests covered")
 
 
