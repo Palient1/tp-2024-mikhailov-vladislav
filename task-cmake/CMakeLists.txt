@@ -51,6 +51,7 @@ add_executable(
 add_custom_target(
         lint ALL
         COMMAND python3 ${CMAKE_SOURCE_DIR}/utils/includeLint.py -d${CMAKE_SOURCE_DIR}
+        COMMENT "Executing linter"
 )
 
 add_executable(
