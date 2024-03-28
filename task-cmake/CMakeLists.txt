@@ -20,8 +20,9 @@ endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
 
 file(DOWNLOAD https://raw.githubusercontent.com/libevent/libevent/master/cmake/CodeCoverage.cmake
-        ${CMAKE_SOURCE_DIR}/cmake/CodeCoverage)
+        ${CMAKE_SOURCE_DIR}/cmake/CodeCoverage.cmake)
 set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
+include(${CMAKE_SOURCE_DIR}/cmake/CodeCoverage.cmake)
 set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 SETUP_TARGET_FOR_COVERAGE(coverage test ${CMAKE_SOURCE_DIR}/coverage)
