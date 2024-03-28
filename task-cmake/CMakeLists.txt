@@ -23,6 +23,7 @@ message(STATUS "Compilers set")
 # Includes GTest
 find_package(GTest)
 message(STATUS "GTest included")
+enable_testing()
 
 # Sets output directory
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
@@ -82,5 +83,12 @@ add_custom_command(
 )
 message(STATUS "Tests covered")
 
-
-enable_testing()
+add_custom_target(
+        clear
+        COMMAND rm -rf ${CMAKE_SOURCE_DIR}/${BUILD_SOURCE_DIR}
+        COMMAND rm ${CMAKE_SOURCE_DIR}/cmake/CmakeCoverage.cmake
+        COMMAND rm -rf ${CMAKE_SOURCE_DIR}/coverage
+        if(EXISTS ${CMAKE_SOURCE_DIR}/results)
+          COMMAND rm -rf ${CMAKE_SOURCE_DIR}/results
+        endif()
+)
