@@ -38,7 +38,7 @@ message(STATUS "Module downloaded and set")
 # Tests coverage
 set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
-SETUP_TARGET_FOR_COVERAGE(coverage test ${CMAKE_SOURCE_DIR}/coverage)
+SETUP_TARGET_FOR_COVERAGE(coverage tests ${CMAKE_SOURCE_DIR}/coverage)
 message(STATUS "Tests covered")
 
 
@@ -54,7 +54,7 @@ add_custom_target(
 )
 
 add_executable(
-        test
+        tests
         ${CMAKE_SOURCE_DIR}/arena/battle.cpp
         ${CMAKE_SOURCE_DIR}/drachenland/icy/blue_dragon.cpp
         ${CMAKE_SOURCE_DIR}/drachenland/icy/blue_dragon.cpp
@@ -72,7 +72,7 @@ target_include_directories(
 )
 
 target_link_libraries(
-        test PUBLIC
+        tests PUBLIC
         gtest
         gtest_main
 )
