@@ -76,7 +76,7 @@ set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
 SETUP_TARGET_FOR_COVERAGE(coverage tests ${CMAKE_SOURCE_DIR}/coverage)
 add_custom_command(
-        coverage
+        TARGET coverage
         POST_BUILD
         COMMAND mv ${CMAKE_BINARY_DIR}/coverage ${CMAKE_SOURCE_DIR}
 )
