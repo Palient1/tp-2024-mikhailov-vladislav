@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD 17)
 message(STATUS "C standard ${CMAKE_C_STANDARD}")
 message(STATUS "C++ standard ${CMAKE_CXX_STANDARD}")
 
-set (CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/results)
+set (CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/results)
 
 set(
         SOURCES ${CMAKE_SOURCE_DIR}/train/trench.cpp train/train.cpp
