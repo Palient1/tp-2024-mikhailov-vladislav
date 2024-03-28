@@ -35,13 +35,6 @@ set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 include(${CMAKE_SOURCE_DIR}/cmake/CodeCoverage.cmake)
 message(STATUS "Module downloaded and set")
 
-# Tests coverage
-set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
-set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
-SETUP_TARGET_FOR_COVERAGE(coverage tests ${CMAKE_SOURCE_DIR}/coverage)
-message(STATUS "Tests covered")
-
-
 add_executable(
         train
         ${CMAKE_SOURCE_DIR}/train/trench.cpp
@@ -77,6 +70,13 @@ target_link_libraries(
         gtest
         gtest_main
 )
+
+# Tests coverage
+set(CMAKE_CXX_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
+set(CMAKE_C_FLAGS "-g -O0 -fprofile-arcs -ftest-coverage")
+SETUP_TARGET_FOR_COVERAGE(coverage tests ${CMAKE_SOURCE_DIR}/coverage)
+execute_process(mv ${CMAKE_BINARY_DIR}/coverage ${CMAKE_SOURCE_DIR})
+message(STATUS "Tests covered")
 
 
 enable_testing()
