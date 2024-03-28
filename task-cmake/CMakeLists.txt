@@ -16,7 +16,7 @@ if(DAY)
   add_compile_options(-Dday)
 endif()
 if(NIGHT)
-  add_compile_options(COMPILE_FLAGS -Dnight)
+  add_compile_options(-Dnight)
 endif()
 message(STATUS "Compilers set")
 
