@@ -1,16 +1,18 @@
 FROM ubuntu:latest
 
-RUN apt-get update && apt-get install -y git && apt-get install -y cmake && apt-get install -y python3
+RUN apt-get update && apt-get install -y git cmake python3 g++ pip
 
 RUN touch /README.md
 
-RUN touch /bin/print_hello && ( echo '#bin/bash' ; echo 'echo hello world' ) >> my_file.txt && chmod +x /bin/print_hello
+RUN touch /bin/print_hello && ( echo '#bin/bash' ; echo 'echo Hello world' ) >> print_hello && chmod +x /bin/print_hello
 
-COPY /С /
-WORKDIR /C
+COPY . /cmake-with-flask
+WORKDIR /cmake-with-flask
 RUN mkdir build && cd build && cmake .. && make
+
+EXPOSE 8898
+RUN pip install FLASK --break-system-packages
+RUN app.py --port 8898
 
 RUN useradd devops2024user
 USER devops2024user
-
-EXPOSE 8898
