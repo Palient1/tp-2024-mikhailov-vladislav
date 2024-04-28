@@ -12,7 +12,7 @@ RUN mkdir build && cd build && cmake .. && make
 
 EXPOSE 8898
 RUN pip install FLASK --break-system-packages
-RUN app.py --port 8898
+RUN python3 app.py --port 8898
 
 RUN useradd devops2024user
 USER devops2024user
