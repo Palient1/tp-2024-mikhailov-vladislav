@@ -11,34 +11,34 @@ TEST(LeapTestCase, YearOutOfRange) {
 }
 
 TEST(LeapTestCase, MonthOutOfRange) {
-ASSERT_THROW(GetMonthDays(2, 0), std::out_of_range);
+  ASSERT_THROW(GetMonthDays(2, 0), std::out_of_range);
 }
 
 TEST(LeapTestCase, Year1930) {
-ASSERT_EQ(GetMonthDays(1930, 1), 30);
+  ASSERT_EQ(GetMonthDays(1930, 1), 30);
 }
 
 TEST(LeapTestCase, Leap2) {
-ASSERT_EQ(GetMonthDays(2024, 2), 29);
+  ASSERT_EQ(GetMonthDays(2024, 2), 29);
 }
 
 TEST(LeapTestCase, NonLeap2) {
-ASSERT_EQ(GetMonthDays(2023, 2), 28);
+  ASSERT_EQ(GetMonthDays(2023, 2), 28);
 }
 
 TEST(LeapTestCase, 30DayMonth) {
-ASSERT_EQ(GetMonthDays(2023, 4), 30);
+  ASSERT_EQ(GetMonthDays(2023, 4), 30);
 }
 
 TEST(LeapTestCase, 31DayMonth) {
-ASSERT_EQ(GetMonthDays(2023, 3), 31);
+  ASSERT_EQ(GetMonthDays(2023, 3), 31);
 }
 
 TEST(LeapTestCase, YearDiv4Div100Div400) {
-ASSERT_TRUE(IsLeap(400));
+  ASSERT_TRUE(IsLeap(400));
 }
 
 TEST(LeapTestCase, YearDiv4Div100NonDiv400) {
-ASSERT_FALSE(IsLeap(600));
+  ASSERT_FALSE(IsLeap(600));
 }
 
