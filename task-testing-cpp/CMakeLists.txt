@@ -91,4 +91,5 @@ add_subdirectory(examples)
 
 add_subdirectory(tests)
 
+enable_testing()
 

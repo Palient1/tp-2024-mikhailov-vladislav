@@ -6,6 +6,6 @@
 #include "Functions.h"
 
 
-TEST(GetMonthDaysCase, YearOutOfRange) {
+TEST(GetMonthDaysCase, Operator_SUM) {
   ASSERT_EQ(10, Add(5, 5));
 }
