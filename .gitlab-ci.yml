@@ -8,6 +8,7 @@ BuildCode:
   tags:
     - cpu
   script:
+    - apt-get install -y cmake
     - cd task-ci/3rdparty
     - git clone https://github.com/google/googletest.git
     - cd ..
