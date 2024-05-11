@@ -43,7 +43,7 @@ DeliverCode:
   tags:
     - cpu
   script:
-    - mkdir -p task-ci/dist/exe && cp task-ci/bin task-ci/lib task-ci/dist/exe
+    - mkdir -p task-ci/dist/exe && cp -r task-ci/bin task-ci/lib task-ci/dist/exe
   artifacts:
     paths:
       - task-ci/dist/exe
