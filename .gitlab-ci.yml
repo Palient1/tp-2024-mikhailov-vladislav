@@ -22,9 +22,9 @@ BuildCode:
 
   artifacts:
     paths:
-      task-ci/bin
-      task-ci/lib
-      task-ci/3rdparty
+      - task-ci/bin
+      - task-ci/lib
+      - task-ci/3rdparty
 
 TestCode:
   stage: test
@@ -33,13 +33,15 @@ TestCode:
   script:
     - ./task-ci/bin/CTestExe --gtest_output=results.xml
   artifacts:
-    - reports:
+    paths:
+      - results.xml
+    reports:
         junit: results.xml
 
 DeliverCode:
   stage: deliver
   tags:
-    -cpu
+    - cpu
   script:
     - mkdir -p task-ci/dist/exe && cp task-ci/bin task-ci/lib task-ci/dist/exe
   artifacts:
