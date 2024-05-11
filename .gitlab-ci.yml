@@ -1,0 +1,27 @@
+stages:
+  - build
+  - test
+  - deliver
+
+BuildCode:
+  stage: build
+  image: ubuntu
+  tags:
+    - cpu
+  script:
+    - cd 3rdparty
+    - git clone https://github.com/google/googletest.git
+    - ls
+
+TestCode:
+  stage: test
+  image: ubuntu
+  tags:
+    - cpu
+  script:
+    - echo "I'm sigma"
+
+DeliverCode:
+  stage: deliver
+  script:
+    - echo "I'm sigma2"
