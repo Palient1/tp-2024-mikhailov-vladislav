@@ -22,16 +22,26 @@ BuildCode:
 
   artifacts:
     paths:
-
+      task-ci/bin
+      task-ci/lib
+      task-ci/3rdparty
 
 TestCode:
   stage: test
   tags:
     - cpu
   script:
-    - echo "I'm sigma"
+    - ./task-ci/bin/CTestExe --gtest_output=results.xml
+  artifacts:
+    - reports:
+        junit: results.xml
 
 DeliverCode:
   stage: deliver
+  tags:
+    -cpu
   script:
-    - echo "I'm sigma2"
+    - mkdir -p task-ci/dist/exe && cp task-ci/bin task-ci/lib task-ci/dist/exe
+  artifacts:
+    paths:
+      - task-ci/dist/exe
