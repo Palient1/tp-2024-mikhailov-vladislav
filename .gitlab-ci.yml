@@ -3,6 +3,10 @@ stages:
   - test
   - deliver
 
+variables:
+  ORIGIN: task-ci
+  GOOGLE_TEST_DIR: googletest
+
 BuildCode:
   stage: build
   tags:
@@ -13,12 +17,11 @@ BuildCode:
     - apt-get install -y cmake
  
   script:
-    - cd task-ci/3rdparty
-    - git clone https://github.com/google/googletest.git
-    - cd ..
-    - mkdir build
-    - cd build
-    - cmake .. && make
+    - git clone https://github.com/google/googletest.git task-ci/3rdparty/googletest
+    - cmake -S task-ci -B task-ci/build && make -C task-ci/build
+
+  artifacts:
+    paths:
 
 
 TestCode:
