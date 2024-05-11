@@ -1,0 +1,21 @@
+stages:
+  - build
+  - test
+  - deliver
+
+BuildCode:
+  stage: build
+  image: ubuntu
+  tags:
+    - cpu
+  script:
+    - git clone https://github.com/google/googletest.git
+
+TestCode:
+  stage: test
+  image: ubuntu
+  tags:
+    - cpu
+
+DeliverCode:
+  stage: deliver

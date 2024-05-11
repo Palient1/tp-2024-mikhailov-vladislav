@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="VcsDirectoryMappings">
-    <mapping directory="" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/ci-template" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/ci-template/task-ci" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/ci-template/task-ci/ci-template" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/task-ci" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/task-ci/ci-template" vcs="Git" />
   </component>
 </project>
