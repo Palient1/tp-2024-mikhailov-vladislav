@@ -34,9 +34,9 @@ TestCode:
     - ./task-ci/bin/CTestExe --gtest_output=xml:results.xml
   artifacts:
     paths:
-      - task-ci/bin/results.xml
+      - results.xml
     reports:
-        junit: task-ci/bin/results.xml
+        junit: results.xml
 
 DeliverCode:
   stage: deliver
