@@ -31,7 +31,7 @@ TestCode:
   tags:
     - cpu
   script:
-    - ./task-ci/bin/CTestExe --gtest_output=results.xml
+    - ./task-ci/bin/CTestExe --gtest_output=xml:results.xml
   artifacts:
     paths:
       - task-ci/bin/results.xml
