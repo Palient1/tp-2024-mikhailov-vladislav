@@ -1,0 +1,49 @@
+stages:
+  - build
+  - test
+  - deliver
+
+variables:
+  ORIGIN: task-ci
+  GOOGLE_TEST_DIR: googletest
+
+BuildCode:
+  stage: build
+  tags:
+    - cpu
+
+  before_script:
+    - apt-get update -y
+    - apt-get install -y cmake
+ 
+  script:
+    - git clone https://github.com/google/googletest.git task-ci/3rdparty/googletest
+    - cmake -S task-ci -B task-ci/build && make -C task-ci/build
+
+  artifacts:
+    paths:
+      - task-ci/bin
+      - task-ci/lib
+      - task-ci/3rdparty
+
+TestCode:
+  stage: test
+  tags:
+    - cpu
+  script:
+    - ./task-ci/bin/CTestExe --gtest_output=xml:results.xml
+  artifacts:
+    paths:
+      - results.xml
+    reports:
+        junit: results.xml
+
+DeliverCode:
+  stage: deliver
+  tags:
+    - cpu
+  script:
+    - mkdir -p task-ci/dist/exe && cp -r task-ci/bin task-ci/lib task-ci/dist/exe
+  artifacts:
+    paths:
+      - task-ci/dist/exe
